@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun Sayang</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* Teks */
+.container {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+h1 span, p span {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Love beat */
+.heart {
+  font-size: 60px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%,100% {transform: scale(1);}
+  50% {transform: scale(1.3);}
+}
+
+/* Kembang api */
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1s ease-out infinite;
+}
+
+@keyframes explode {
+  0% {transform: scale(1); opacity: 1;}
+  100% {transform: scale(20); opacity: 0;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1 id="title"></h1>
+  <p id="message"></p>
+  <div class="heart">❤️</div>
+</div>
+
+<!-- Musik -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Animasi teks huruf per huruf
+function typeText(elementId, text, delay) {
+  const element = document.getElementById(elementId);
+  text.split("").forEach((char, i) => {
+    const span = document.createElement("span");
+    span.innerHTML = char;
+    span.style.animationDelay = (i * delay) + "s";
+    element.appendChild(span);
+  });
+}
+
+typeText("title", "🎉 Selamat Ulang Tahun Sayang 🎉", 0.05);
+typeText("message", "Semoga panjang umur, sehat selalu, dan aku selalu ada untukmu ❤️", 0.03);
+
+// Efek kembang api random
+function createFirework() {
+  const firework = document.createElement("div");
+  firework.className = "firework";
+  firework.style.left = Math.random() * window.innerWidth + "px";
+  firework.style.top = Math.random() * window.innerHeight + "px";
+  firework.style.background = `hsl(${Math.random()*360},100%,70%)`;
+
+  document.body.appendChild(firework);
+
+  setTimeout(() => {
+    firework.remove();
+  }, 1000);
+}
+
+setInterval(createFirework, 300);
+</script>
+
+</body>
+</html>
